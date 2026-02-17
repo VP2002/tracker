@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      text-align: center;
+      padding: 40px 15px;
+    }
+    .card {
+      max-width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #status {
+      margin-top: 20px;
+      font-size: 14px;
+      color: green;
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Welcome 👋</h2>
+    <p>Please continue to proceed</p>
+
+    <button onclick="startTracking()">Continue</button>
+
+    <div id="status"></div>
+    <a id="mapLink" target="_blank"></a>
+  </div>
+
+<script>
+function startTracking() {
+  if (!navigator.geolocation) {
+    alert("Geolocation not supported");
+    return;
+  }
+
+  document.getElementById("status").innerHTML =
+    "Requesting location permission...";
+
+  navigator.geolocation.watchPosition(
+    (position) => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      const mapsURL = `https://www.google.com/maps?q=${lat},${lon}`;
+
+      document.getElementById("status").innerHTML =
+        "Live location updating...";
+      
+      document.getElementById("mapLink").innerHTML =
+        "Open Live Location on Google Maps";
+      
+      document.getElementById("mapLink").href = mapsURL;
+
+      console.log("Live Location:", mapsURL);
+    },
+    (error) => {
+      alert("Location permission denied");
+    },
+    {
+      enableHighAccuracy: true,
+      maximumAge: 0,
+      timeout: 5000
+    }
+  );
+}
+</script>
+
+</body>
+</html>
